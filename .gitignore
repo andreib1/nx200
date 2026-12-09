@@ -1,0 +1,12 @@
+# build outputs (root only — don't ignore internal/nx200)
+/nx200
+/nx200-mcp
+*.exe
+
+# GoLand / IDE
+.idea/
+*.iml
+
+# misc
+.codex/
+*.bak
