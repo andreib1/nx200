@@ -5,7 +5,7 @@ A Go client and MCP server for the TP-Link Archer NX200 router's internal web AP
 The NX200's admin UI speaks a bespoke encrypted protocol: every request and response to `/cgi_gdpr?9` is an AES-128-CBC blob accompanied by an RSA-signed anti-tamper signature, and the data model beneath it is a TR-181-style tree of `DEV2_*` objects (LTE, WAN, WiFi, DHCP, port forwards, SMS, and so on). This project reverse-engineered that protocol from the router's own JavaScript and wraps it in two things:
 
 - a **Go library** (`internal/nx200`) you can embed in your own tools
-- an **MCP server** (`cmd/nx200-mcp`) so assistants such as Lumo or Cerys can query and control the router directly
+- an **MCP server** (`cmd/nx200-mcp`) so assistants such as Claude or Lumo can query and control the router directly
 
 The MCP layer deliberately presents **named tools per facility** (wifi, clients, SMS, firewall…) rather than exposing the raw OID machinery. The router's firmware is not gaining features, so each useful facility is pulled up into its own tool — an assistant never needs a discovery round-trip to learn what OIDs exist. Generic OID-level escape hatches remain for the rare cases the named tools don't cover.
 
